@@ -32,6 +32,8 @@ macro_rules! app_flags {
             #[serde(default)]
             pub qoder: bool,
             #[serde(default)]
+            pub easycode: bool,
+            #[serde(default)]
             pub claude: bool,
             #[serde(default)]
             pub codex: bool,
@@ -51,7 +53,7 @@ macro_rules! app_flags {
 
         impl $name {
             /// [`Self::enabled_apps`] 的顺序：同步、移除都按它走，不要随意调整
-            const ORDER: [AppType; 17] = [
+            const ORDER: [AppType; 18] = [
                 AppType::Claude,
                 AppType::Codex,
                 AppType::Gemini,
@@ -69,6 +71,7 @@ macro_rules! app_flags {
                 AppType::Omp,
                 AppType::ZCode,
                 AppType::Qoder,
+                AppType::EasyCode,
             ];
 
             fn slot(&mut self, app: &AppType) -> Option<&mut bool> {
@@ -90,6 +93,7 @@ macro_rules! app_flags {
                     AppType::Codebuddy => Some(&mut self.codebuddy),
                     AppType::ZCode => Some(&mut self.zcode),
                     AppType::Qoder => Some(&mut self.qoder),
+                    AppType::EasyCode => Some(&mut self.easycode),
                     AppType::OpenClaw | AppType::ClaudeDesktop => None,
                 }
             }
@@ -994,6 +998,7 @@ impl MultiAppConfig {
             | AppType::Dsh
             | AppType::ZCode
             | AppType::Qoder
+            | AppType::EasyCode
             | AppType::Agy
             | AppType::Omp
             | AppType::Copilot
@@ -1048,6 +1053,7 @@ impl MultiAppConfig {
                 | AppType::Dsh
                 | AppType::ZCode
                 | AppType::Qoder
+                | AppType::EasyCode
                 | AppType::Agy
                 | AppType::Omp
                 | AppType::Copilot

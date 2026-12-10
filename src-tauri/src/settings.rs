@@ -97,6 +97,8 @@ pub struct VisibleApps {
     pub zcode: bool,
     #[serde(default = "default_true")]
     pub qoder: bool,
+    #[serde(default = "default_true")]
+    pub easycode: bool,
 }
 
 impl Default for VisibleApps {
@@ -121,6 +123,7 @@ impl Default for VisibleApps {
             codebuddy: true,
             zcode: true,
             qoder: true,
+            easycode: true,
         }
     }
 }
@@ -148,6 +151,7 @@ impl VisibleApps {
             AppType::Codebuddy => self.codebuddy,
             AppType::ZCode => self.zcode,
             AppType::Qoder => self.qoder,
+            AppType::EasyCode => self.easycode,
         }
     }
 }
@@ -1482,6 +1486,14 @@ pub fn get_qoder_override_dir(edition: QoderEdition) -> Option<PathBuf> {
         QoderEdition::Cn => &settings.qoder_cn_config_dir,
     };
     dir.as_deref().map(resolve_override_path)
+}
+
+/// ZCode 配置根目录覆盖（相当于 `~/.zcode`）
+pub fn get_zcode_override_dir() -> Option<PathBuf> {
+    read_settings()
+        .zcode_config_dir
+        .as_deref()
+        .map(resolve_override_path)
 }
 
 /// Easy Code 配置根目录覆盖（相当于 `~/.easycode-user`）

@@ -336,6 +336,7 @@ pub(crate) fn parse_mcp_apps(apps_str: &str) -> Result<McpApps, AppError> {
         omp: false,
         zcode: false,
         qoder: false,
+        easycode: false,
     };
 
     for app in apps_str.split(',') {

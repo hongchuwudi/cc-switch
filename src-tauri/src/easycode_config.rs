@@ -36,6 +36,23 @@ fn custom_models_path() -> PathBuf {
     easycode_home().join(MODELS_FILE)
 }
 
+/// Validate a provider config from the editor/import path.
+pub fn validate_provider(config: &Value) -> Result<(), AppError> {
+    let model = serde_json::from_value::<EasyCodeModel>(config.clone())
+        .map_err(|e| AppError::InvalidInput(format!("Invalid Easy Code model config: {e}")))?;
+    if model.display_name.trim().is_empty() {
+        return Err(AppError::InvalidInput(
+            "Easy Code displayName must not be empty".into(),
+        ));
+    }
+    if model.model_id.trim().is_empty() {
+        return Err(AppError::InvalidInput(
+            "Easy Code modelId must not be empty".into(),
+        ));
+    }
+    Ok(())
+}
+
 /// Easy Code 用户配置根目录（`~/.easycode-user`）。
 pub fn data_dir() -> PathBuf {
     easycode_home()
@@ -158,9 +175,7 @@ pub fn get_providers() -> Result<Map<String, Value>, AppError> {
 }
 
 pub fn provider_key_exists(id: &str) -> bool {
-    get_providers()
-        .map(|m| m.contains_key(id))
-        .unwrap_or(false)
+    get_providers().map(|m| m.contains_key(id)).unwrap_or(false)
 }
 
 fn remove_provider_from(path: &Path, id: &str) -> Result<(), AppError> {
@@ -356,11 +371,7 @@ mod tests {
         two.model_id = "other-model".to_string();
         upsert_model_to(&file, &two).unwrap();
 
-        let id = generate_custom_model_id(
-            &two.provider,
-            &two.model_id,
-            &two.base_url,
-        );
+        let id = generate_custom_model_id(&two.provider, &two.model_id, &two.base_url);
         remove_provider_from(&file, &id).unwrap();
 
         let result: Value = json5::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();

@@ -1408,7 +1408,8 @@ pub fn import_default_config(state: &AppState, app_type: AppType) -> Result<bool
         | AppType::WorkBuddy
         | AppType::Codebuddy
         | AppType::ZCode
-        | AppType::Qoder => {
+        | AppType::Qoder
+        | AppType::EasyCode => {
             unreachable!("additive mode apps and Qoder are handled by early return")
         }
     };

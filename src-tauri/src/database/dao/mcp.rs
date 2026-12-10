@@ -53,6 +53,7 @@ fn row_to_mcp_server(row: &Row<'_>) -> rusqlite::Result<(String, McpServer)> {
                 codebuddy: row.get(21)?,
                 zcode: row.get(22)?,
                 qoder: row.get(23)?,
+                easycode: false,
             },
             description,
             homepage,

@@ -9172,6 +9172,9 @@ impl ProviderService {
             AppType::Qoder => {
                 crate::qoder_models::validate_provider(&provider.id, &provider.settings_config)?
             }
+            AppType::EasyCode => {
+                crate::easycode_config::validate_provider(&provider.settings_config)?
+            }
         }
 
         // Validate and clean UsageScript configuration (common for all app types)
