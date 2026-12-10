@@ -21,6 +21,7 @@ mod database;
 mod deeplink;
 mod desktop_app;
 mod dsh_config;
+mod easycode_config;
 mod error;
 #[cfg(test)]
 mod frontend_parity_tests;

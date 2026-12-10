@@ -1130,6 +1130,7 @@
     "browsePlaceholderCodebuddy": "例: /home/<your-username>/.codebuddy",
     "browsePlaceholderZcode": "例: /home/<your-username>/.zcode",
     "browsePlaceholderQoder": "例: /home/<your-username>/.qoder",
+    "browsePlaceholderEasycode": "例: /home/<your-username>/.easycode-user",
     "browseDirectory": "ディレクトリを選択",
     "resetDefault": "デフォルトに戻す（保存後に反映）",
     "checkForUpdates": "アップデートを確認",
@@ -4589,6 +4590,7 @@
     "workbuddyHelp": "WorkBuddy はデスクトップアプリのため、ここからインストールや更新はできません（アプリ自身が更新します）。CC Switch は選択したエディションの設定ファイル（~/.workbuddy/models.json または ~/.workbuddy-ai/models.json）経由で連携します。",
     "agyDesktopHelp": "Antigravity デスクトップアプリは自動で更新されるため、ここではインストールやアンインストールはできません。~/.gemini/config 以下の MCP・Skills・プロンプト設定を Antigravity CLI と共有し、サイドバーの Antigravity 項目も共通です。この項目の表示は、上の Antigravity CLI の行のスイッチで切り替えます。インストーラーを使わずに導入した場合（展開したフォルダーから直接起動するなど）は「検出されませんでした」と表示されることがありますが、設定には影響しません。",
     "zcodeHelp": "ZCode はデスクトップアプリのため、ここからインストールやアップグレードはできません。ZCode 自身が更新します。CC Switch は設定ファイル（~/.zcode/v2/provider_config.json）経由で接続します。",
+    "easycodeHelp": "Easy Code は Cheetah Mobile が自社開発した AI コーディング Agent で、CLI、デスクトップ、VS Code 拡張、Web の4形態があります。CC Switch は設定ファイル（~/.easycode-user）経由で接続します。",
     "desktopUnsupported": "このシステムには対応していません",
     "desktopConnected": "接続済み",
     "desktopNotConnected": "未接続",
@@ -5873,5 +5875,17 @@
       "removeHint": "Qoder は同時に 1 つのアカウントにしかログインできません。別の公式カードを追加すると切り替わります",
       "statusLoading": "アカウントを読み込み中…"
     }
+  },
+  "easycode": {
+    "displayName": "表示名",
+    "optional": "任意",
+    "provider": "API プロトコル",
+    "baseUrl": "API ベース URL",
+    "apiKey": "API キー",
+    "modelId": "モデル ID",
+    "maxTokens": "コンテキストウィンドウ",
+    "maxOutputTokens": "最大出力トークン",
+    "maxOutputTokensError": "50000 以下にしてください",
+    "enabled": "有効"
   }
 }

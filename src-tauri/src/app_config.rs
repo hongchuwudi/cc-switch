@@ -341,8 +341,8 @@ pub enum AppType {
     Codebuddy,
     ZCode,
     Qoder,
+    EasyCode,
 }
-
 /// 一个应用支持哪些功能。每个应用都在 [`AppType::spec`] 里写全每一项，新增应用时漏写
 /// 就编译不过。前端 `src/config/appSpecs.ts` 的 `APP_SPECS` 有同样的几项，
 /// `tests/config/appSpecs.json` 由这里的测试生成，前端测试拿它比对两边。
@@ -504,6 +504,13 @@ impl AppType {
                 route_mode: false,
                 stack: false,
             },
+            AppType::EasyCode => AppSpec {
+                id: "easycode",
+                additive: true,
+                local_proxy: false,
+                route_mode: false,
+                stack: false,
+            },
         }
     }
 
@@ -534,11 +541,12 @@ impl AppType {
             AppType::Codebuddy => "CodeBuddy",
             AppType::ZCode => "ZCode",
             AppType::Qoder => "Qoder CLI",
+            AppType::EasyCode => "Easy Code",
         }
     }
 
     /// 所有应用，按默认顺序
-    pub const ALL: [AppType; 19] = [
+    pub const ALL: [AppType; 20] = [
         AppType::Claude,
         AppType::ClaudeDesktop,
         AppType::Codex,
@@ -558,6 +566,7 @@ impl AppType {
         AppType::Codebuddy,
         AppType::ZCode,
         AppType::Qoder,
+        AppType::EasyCode,
     ];
 
     pub fn all() -> impl Iterator<Item = AppType> {
@@ -624,10 +633,11 @@ impl FromStr for AppType {
             "codebuddy" | "codebuddy-code" | "codebuddy_code" => Ok(AppType::Codebuddy),
             "zcode" | "z-code" | "z_code" => Ok(AppType::ZCode),
             "qoder" | "qoder-cli" | "qodercli" => Ok(AppType::Qoder),
+            "easycode" | "easy-code" | "easy_code" => Ok(AppType::EasyCode),
             other => Err(AppError::localized(
                 "unsupported_app",
-                format!("不支持的应用标识: '{other}'。可选值: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder。"),
-                format!("Unsupported app id: '{other}'. Allowed: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder."),
+                format!("不支持的应用标识: '{other}'。可选值: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder, easycode。"),
+                format!("Unsupported app id: '{other}'. Allowed: claude, claude-desktop, codex, gemini, grokbuild, opencode, openclaw, hermes, pi, mcode, kimi, dsh, agy, omp, copilot, workbuddy, codebuddy, zcode, qoder, easycode."),
             )),
         }
     }

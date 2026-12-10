@@ -648,6 +648,7 @@ describe("SessionManagerPage", () => {
         codebuddy: false,
         zcode: false,
         qoder: false,
+        easycode: false,
       },
     });
     renderPage("codex");

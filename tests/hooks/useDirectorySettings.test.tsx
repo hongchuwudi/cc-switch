@@ -120,6 +120,7 @@ describe("useDirectorySettings", () => {
       codebuddy: "/remote/codebuddy",
       zcode: "/remote/zcode",
       qoder: "/remote/qoder",
+      easycode: "/remote/hermes",
     });
   });
 

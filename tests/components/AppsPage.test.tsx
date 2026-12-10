@@ -355,7 +355,7 @@ describe("AppsPage layout, grouping and diagnostics", () => {
       within(
         screen.getByRole("region", { name: "appsPage.sectionInstalled" }),
       ).getAllByRole("button", { name: "appsPage.dragHandle" }),
-    ).toHaveLength(APP_IDS.length - 2);
+    ).toHaveLength(APP_IDS.length - 3);
     expect(
       within(
         screen.getByRole("region", { name: "appsPage.sectionNotInstalled" }),
@@ -831,6 +831,7 @@ describe("AppsPage visibility column", () => {
           "workbuddy",
           "zcode",
           "qoder",
+          "easycode",
         ].map((app) => [app, false]),
       ),
     };
@@ -876,15 +877,20 @@ describe("AppsPage visibility column", () => {
       installPath: "/Applications/Antigravity.app",
       dataDirExists: true,
     };
-    mocks.settings = { visibleApps: { claude: true, agy: true } };
+    mocks.settings = {
+      visibleApps: { claude: true, agy: true, easycode: false },
+    };
 
     await renderApps();
 
     // 仅安装桌面版时：Antigravity 共用行归入「已安装」，不拆成独立行
     expect(rowApps("appsPage.sectionInstalled")).toContain("agy");
+    // Easy Code 阶段一没有安装探测，会单留在「未安装」组；Antigravity 不应在那里。
     expect(
-      screen.queryByRole("region", { name: "appsPage.sectionNotInstalled" }),
-    ).toBeNull();
+      screen.queryByRole("region", { name: "appsPage.sectionNotInstalled" })
+        ? rowApps("appsPage.sectionNotInstalled")
+        : [],
+    ).not.toContain("agy");
 
     const agyRow = card("Antigravity CLI");
     // 整行只有一个侧栏显示开关，控制 visibleApps.agy

@@ -134,6 +134,9 @@ function resolveAppInstalledStatus(
   if (app === "claude-desktop") return ctx.desktopInstalled;
   if (app === "workbuddy") return ctx.workbuddyInstalled;
   if (app === "zcode") return ctx.zcodeInstalled;
+  // Easy Code 阶段一没有安装探测（只做供应商配置），归为未安装，确保
+  // allResolved 不被 null 卡住。
+  if (app === "easycode") return false;
 
   const tool: ToolName | undefined =
     app === "qoder" ? ctx.qoderTool : CLI_TOOL_BY_APP[app];

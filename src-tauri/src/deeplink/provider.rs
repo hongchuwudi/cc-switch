@@ -463,6 +463,11 @@ pub(crate) fn build_provider_from_request(
         }
         AppType::Agy => build_agy_settings(request, api_format)?,
         AppType::Omp => build_omp_settings(request, api_format)?,
+        AppType::EasyCode => {
+            return Err(AppError::InvalidInput(
+                "Easy Code providers are added from the Easy Code page".into(),
+            ));
+        }
     };
 
     // Build usage script configuration if provided

@@ -142,6 +142,13 @@ export const DIRECTORY_APPS = [
     placeholderKey: "settings.browsePlaceholderQoder",
     syncsLive: false,
   },
+  {
+    app: "easycode",
+    field: "easycodeConfigDir",
+    defaultFolder: ".easycode-user",
+    placeholderKey: "settings.browsePlaceholderEasycode",
+    syncsLive: false,
+  },
 ] as const satisfies readonly {
   app: AppId;
   field: keyof Settings;

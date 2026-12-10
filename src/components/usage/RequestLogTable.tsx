@@ -129,6 +129,7 @@ const APP_SHORT_NAME: Record<AppId, string> = {
   workbuddy: "WorkBuddy",
   codebuddy: "CodeBuddy",
   zcode: "ZCode",
+  easycode: "Easy Code",
 };
 
 export function appShortName(appType: string): string {

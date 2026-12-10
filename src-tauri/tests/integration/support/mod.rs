@@ -77,6 +77,7 @@ pub fn reset_test_fs() {
         ".pi",
         ".workbuddy",
         ".workbuddy-ai",
+        ".easycode-user",
         "profiles",
     ] {
         let path = home.join(sub);

@@ -733,6 +733,9 @@ pub struct AppSettings {
     /// ZCode 配置根目录（相当于 `~/.zcode`）
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub zcode_config_dir: Option<String>,
+    /// Easy Code 配置根目录（相当于 `~/.easycode-user`）
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub easycode_config_dir: Option<String>,
     /// 覆盖 Qoder CLI（国际版）配置目录（可选）
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub qoder_config_dir: Option<String>,
@@ -909,6 +912,7 @@ impl Default for AppSettings {
             workbuddy_ai_config_dir: None,
             codebuddy_config_dir: None,
             zcode_config_dir: None,
+            easycode_config_dir: None,
             qoder_config_dir: None,
             qoder_cn_config_dir: None,
             current_provider_claude: None,
@@ -969,6 +973,7 @@ impl AppSettings {
             &mut self.workbuddy_ai_config_dir,
             &mut self.codebuddy_config_dir,
             &mut self.zcode_config_dir,
+            &mut self.easycode_config_dir,
             &mut self.qoder_config_dir,
             &mut self.qoder_cn_config_dir,
         ] {
@@ -1450,6 +1455,7 @@ pub fn get_override_dir(app: &AppType) -> Option<PathBuf> {
         },
         AppType::Codebuddy => &settings.codebuddy_config_dir,
         AppType::ZCode => &settings.zcode_config_dir,
+        AppType::EasyCode => &settings.easycode_config_dir,
         AppType::Qoder => match crate::qoder_config::edition_for(&settings) {
             QoderEdition::Global => &settings.qoder_config_dir,
             QoderEdition::Cn => &settings.qoder_cn_config_dir,
@@ -1478,10 +1484,10 @@ pub fn get_qoder_override_dir(edition: QoderEdition) -> Option<PathBuf> {
     dir.as_deref().map(resolve_override_path)
 }
 
-/// ZCode 配置根目录覆盖（相当于 `~/.zcode`）
-pub fn get_zcode_override_dir() -> Option<PathBuf> {
+/// Easy Code 配置根目录覆盖（相当于 `~/.easycode-user`）
+pub fn get_easycode_override_dir() -> Option<PathBuf> {
     read_settings()
-        .zcode_config_dir
+        .easycode_config_dir
         .as_deref()
         .map(resolve_override_path)
 }
@@ -1555,7 +1561,8 @@ pub fn get_current_provider(app_type: &AppType) -> Option<String> {
         | AppType::Omp
         | AppType::WorkBuddy
         | AppType::Codebuddy
-        | AppType::Qoder => None,
+        | AppType::Qoder
+        | AppType::EasyCode => None,
     }
 }
 
@@ -1584,7 +1591,8 @@ pub fn set_current_provider(app_type: &AppType, id: Option<&str>) -> Result<(), 
         | AppType::Omp
         | AppType::WorkBuddy
         | AppType::Codebuddy
-        | AppType::Qoder => {}
+        | AppType::Qoder
+        | AppType::EasyCode => {}
     })
 }
 
@@ -1754,6 +1762,7 @@ mod tests {
             codebuddy_config_dir: Some("/custom/codebuddy".into()),
             qoder_edition: Some(QoderEdition::Global),
             zcode_config_dir: Some("/custom/zcode".into()),
+            easycode_config_dir: Some("/custom/easycode".into()),
             qoder_config_dir: Some("/custom/qoder".into()),
             qoder_cn_config_dir: Some("/custom/qoder-cn".into()),
             current_provider_claude: Some("local-provider".into()),
@@ -1892,6 +1901,7 @@ mod tests {
             "workbuddyAiConfigDir",
             "codebuddyConfigDir",
             "zcodeConfigDir",
+            "easycodeConfigDir",
             "qoderConfigDir",
             "qoderCnConfigDir",
         ];

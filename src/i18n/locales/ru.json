@@ -1130,6 +1130,7 @@
     "browsePlaceholderCodebuddy": "например, /home/<your-username>/.codebuddy",
     "browsePlaceholderZcode": "например, /home/<your-username>/.zcode",
     "browsePlaceholderQoder": "например, /home/<your-username>/.qoder",
+    "browsePlaceholderEasycode": "например, /home/<your-username>/.easycode-user",
     "browseDirectory": "Выбрать каталог",
     "resetDefault": "Сбросить к каталогу по умолчанию (вступает в силу после сохранения)",
     "checkForUpdates": "Проверить обновления",
@@ -4587,6 +4588,7 @@
     "workbuddyHelp": "WorkBuddy — настольное приложение; его нельзя установить или обновить отсюда, оно обновляется само. CC Switch подключается через файл конфигурации выбранной редакции (~/.workbuddy/models.json или ~/.workbuddy-ai/models.json).",
     "agyDesktopHelp": "Настольное приложение Antigravity обновляется само; его нельзя установить или удалить отсюда. Оно разделяет настройки MCP, Skills и промптов в ~/.gemini/config с Antigravity CLI и использует общий пункт Antigravity на боковой панели; показать или скрыть его можно переключателем в строке Antigravity CLI выше. Копии, установленные без программы установки (например, запущенные из распакованной папки), могут отображаться как «Не обнаружено»; на настройку это не влияет.",
     "zcodeHelp": "ZCode — настольное приложение, его нельзя установить или обновить здесь; оно обновляется само. CC Switch подключается к нему через файл конфигурации (~/.zcode/v2/provider_config.json).",
+    "easycodeHelp": "Easy Code — собственный AI-агент для программирования от Cheetah Mobile, доступный в виде CLI, десктопа, расширения VS Code и Web. CC Switch подключается через файлы конфигурации (~/.easycode-user).",
     "desktopUnsupported": "Не поддерживается в этой системе",
     "desktopConnected": "Подключено",
     "desktopNotConnected": "Не подключено",
@@ -5871,5 +5873,17 @@
       "removeHint": "Qoder может быть авторизован только в одном аккаунте. Добавьте другую официальную карточку, чтобы переключиться",
       "statusLoading": "Загрузка аккаунтов…"
     }
+  },
+  "easycode": {
+    "displayName": "Отображаемое имя",
+    "optional": "Необязательно",
+    "provider": "Протокол API",
+    "baseUrl": "Базовый URL API",
+    "apiKey": "Ключ API",
+    "modelId": "ID модели",
+    "maxTokens": "Размер контекста",
+    "maxOutputTokens": "Макс. выходных токенов",
+    "maxOutputTokensError": "Не более 50000",
+    "enabled": "Включено"
   }
 }

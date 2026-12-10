@@ -316,6 +316,21 @@ export const APP_SPECS = {
     editorView: false,
     officialSubscription: false,
   },
+  // Easy Code: 累加式应用壳，四端共用的 ~/.easycode-user 配置目录。
+  easycode: {
+    localProxy: false,
+    routeMode: false,
+    stack: false,
+    additive: true,
+    skills: false,
+    mcp: false,
+    prompts: false,
+    plugins: false,
+    managedAccount: false,
+    piFamily: false,
+    editorView: false,
+    officialSubscription: false,
+  },
 } as const satisfies Record<AppId, AppCaps>;
 
 /** `APP_SPECS` 里 `cap` 为 true 的应用 ID */

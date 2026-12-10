@@ -195,7 +195,10 @@ export function resetAppsPageMocks(
   state.upgraded.clear();
   state.outdated.clear();
   state.missing.clear();
-  mocks.settings = {};
+  mocks.settings = {
+    // 新增的 Easy Code 在阶段一没有安装管理入口，测试夹具沿用旧用户的视图。
+    visibleApps: { easycode: false } as Record<string, boolean>,
+  };
   mocks.dragEndHandlers = [];
   mocks.desktopStatus = {
     supported: true,

@@ -1130,6 +1130,7 @@
     "browsePlaceholderCodebuddy": "e.g., /home/<your-username>/.codebuddy",
     "browsePlaceholderZcode": "e.g., /home/<your-username>/.zcode",
     "browsePlaceholderQoder": "e.g., /home/<your-username>/.qoder",
+    "browsePlaceholderEasycode": "e.g., /home/<your-username>/.easycode-user",
     "browseDirectory": "Browse Directory",
     "resetDefault": "Reset to default directory (takes effect after saving)",
     "checkForUpdates": "Check for Updates",
@@ -4589,6 +4590,7 @@
     "workbuddyHelp": "WorkBuddy is a desktop app and can't be installed or upgraded here; it updates itself. CC Switch connects to it through the selected edition's config file (~/.workbuddy/models.json or ~/.workbuddy-ai/models.json).",
     "agyDesktopHelp": "Antigravity Desktop updates itself and can't be installed or uninstalled here. It shares MCP, Skills, and prompts under ~/.gemini/config with Antigravity CLI, and shares the same Antigravity entry in the sidebar, which the switch on the Antigravity CLI row above shows or hides. Copies not set up with the installer (for example, run from an extracted folder) may show \"Not detected\"; this doesn't affect configuration.",
     "zcodeHelp": "ZCode is a desktop app and can't be installed or upgraded here; it updates itself. CC Switch connects to it through its config file (~/.zcode/v2/provider_config.json).",
+    "easycodeHelp": "Easy Code is an AI coding agent by Cheetah Mobile, available as CLI, desktop, VS Code extension and Web. CC Switch connects to it through its config files (~/.easycode-user).",
     "desktopUnsupported": "Not supported on this system",
     "desktopConnected": "Connected",
     "desktopNotConnected": "Not connected",
@@ -5873,5 +5875,17 @@
       "removeHint": "Qoder can sign in to one account at a time. Add another official card to switch",
       "statusLoading": "Loading accounts…"
     }
+  },
+  "easycode": {
+    "displayName": "Display name",
+    "optional": "Optional",
+    "provider": "API protocol",
+    "baseUrl": "API base URL",
+    "apiKey": "API key",
+    "modelId": "Model ID",
+    "maxTokens": "Context window",
+    "maxOutputTokens": "Max output tokens",
+    "maxOutputTokensError": "Must be at most 50000",
+    "enabled": "Enabled"
   }
 }

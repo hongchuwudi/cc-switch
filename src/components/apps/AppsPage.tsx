@@ -132,12 +132,14 @@ type Row =
   | { kind: "tool"; tool: ToolName }
   | { kind: "desktop" }
   | { kind: "workbuddy" }
-  | { kind: "zcode" };
+  | { kind: "zcode" }
+  | { kind: "easycode" };
 
 const ROW_BY_APP = Object.fromEntries([
   ["claude-desktop", { kind: "desktop" }],
   ["workbuddy", { kind: "workbuddy" }],
   ["zcode", { kind: "zcode" }],
+  ["easycode", { kind: "easycode" }],
   ...TOOL_NAMES.map((tool) => [TOOL_APP_IDS[tool], { kind: "tool", tool }]),
 ]) as Record<AppId, Row>;
 
@@ -154,7 +156,9 @@ const rowKey = (row: Row): AppId =>
       ? "workbuddy"
       : row.kind === "zcode"
         ? "zcode"
-        : TOOL_APP_IDS[row.tool];
+        : row.kind === "easycode"
+          ? "easycode"
+          : TOOL_APP_IDS[row.tool];
 
 // 只上下拖，且停在本组的列表框里：列表框裁掉超出的部分，拖出去整行会看不见
 const verticalDragModifiers: Modifier[] = [
@@ -523,7 +527,23 @@ export function AppsPage() {
     );
 
   const renderRow = (row: Row, section: RowSection["key"]) =>
-    row.kind === "zcode" ? (
+    row.kind === "easycode" ? (
+      <AppRow
+        key="easycode"
+        app="easycode"
+        trackRow={false}
+        name={<span className="truncate">{APP_DISPLAY_NAME.easycode}</span>}
+        version={
+          <span className="inline-flex items-center gap-1 text-caption text-fg-2">
+            {t("appsPage.notDetected")}
+            <HelpTip title={APP_DISPLAY_NAME.easycode} align="end">
+              {t("appsPage.easycodeHelp")}
+            </HelpTip>
+          </span>
+        }
+        visibility={visibilitySwitch("easycode")}
+      />
+    ) : row.kind === "zcode" ? (
       <AppRow
         key="zcode"
         app="zcode"
@@ -859,6 +879,7 @@ export function AppsPage() {
 function AppRow({
   app,
   badge,
+  trackRow = true,
   name,
   meta,
   version,
@@ -870,6 +891,7 @@ function AppRow({
 }: {
   app: AppId;
   badge?: AppGlyphBadge;
+  trackRow?: boolean;
   name: React.ReactNode;
   meta?: React.ReactNode;
   version?: React.ReactNode;
@@ -883,7 +905,7 @@ function AppRow({
   const dragHandle = useContext(DragHandleContext);
   return (
     <div
-      data-tool-row={app}
+      data-tool-row={trackRow ? app : undefined}
       data-tour="apps-row"
       className="group relative px-4 py-3"
     >

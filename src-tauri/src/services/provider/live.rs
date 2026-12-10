@@ -47,6 +47,7 @@ pub(crate) fn provider_exists_in_live_config(
             .map(|providers| providers.contains_key(provider_id)),
         AppType::ZCode => crate::zcode_config::get_providers()
             .map(|providers| providers.contains_key(provider_id)),
+        AppType::EasyCode => Ok(crate::easycode_config::provider_key_exists(provider_id)),
         // 切换式应用的 live 只有当前那一家，没有按标识存的条目。
         AppType::Claude
         | AppType::ClaudeDesktop
@@ -73,6 +74,7 @@ pub(crate) fn remove_provider_from_live(
         AppType::Codebuddy => crate::codebuddy_config::remove_provider(provider_id),
         AppType::WorkBuddy => crate::workbuddy_config::remove_provider(provider_id),
         AppType::ZCode => crate::zcode_config::remove_provider(provider_id),
+        AppType::EasyCode => crate::easycode_config::remove_provider(provider_id),
         AppType::Claude
         | AppType::ClaudeDesktop
         | AppType::Codex
@@ -365,6 +367,7 @@ fn settings_contain_common_config(app_type: &AppType, settings: &Value, snippet:
         | AppType::Codebuddy
         | AppType::ZCode
         | AppType::Qoder
+        | AppType::EasyCode
         | AppType::ClaudeDesktop => false,
     }
 }
@@ -450,7 +453,8 @@ pub(crate) fn remove_common_config_from_settings(
         | AppType::WorkBuddy
         | AppType::Codebuddy
         | AppType::ZCode
-        | AppType::Qoder => Ok(settings.clone()),
+        | AppType::Qoder
+        | AppType::EasyCode => Ok(settings.clone()),
     }
 }
 
@@ -810,6 +814,27 @@ pub(crate) fn write_live_snapshot(app_type: &AppType, provider: &Provider) -> Re
                         &provider.id,
                         provider.settings_config.clone(),
                     )?;
+                }
+            }
+        }
+        AppType::EasyCode => {
+            match serde_json::from_value::<crate::easycode_config::EasyCodeModel>(
+                provider.settings_config.clone(),
+            ) {
+                Ok(model) => {
+                    let id = crate::easycode_config::generate_custom_model_id(
+                        &model.provider,
+                        &model.model_id,
+                        &model.base_url,
+                    );
+                    crate::easycode_config::upsert_model(&model)?;
+                    crate::easycode_config::set_active(&id)?;
+                }
+                Err(e) => {
+                    return Err(AppError::Config(format!(
+                        "Invalid Easy Code model config for '{}': {e}",
+                        provider.id
+                    )));
                 }
             }
         }
@@ -1221,6 +1246,7 @@ pub fn read_live_settings(app_type: AppType) -> Result<Value, AppError> {
         }
         AppType::Mcode => Ok(json!(crate::mcode_config::get_providers()?)),
         AppType::ZCode => Ok(json!(crate::zcode_config::get_providers()?)),
+        AppType::EasyCode => Ok(json!(crate::easycode_config::get_providers()?)),
         AppType::Qoder => Ok(json!(crate::qoder_models::providers(
             crate::qoder_config::current_edition()
         )?)),
